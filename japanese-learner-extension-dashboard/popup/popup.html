@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 Learner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-left">
+      <span class="logo-icon">🇯🇵</span>
+      <h1 class="app-title">日本語 Learner</h1>
+    </div>
+    <div class="header-right">
+      <button id="btn-theme-toggle" class="icon-btn" title="Toggle theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-icon">⚡</span>
+      <span id="xp-display" class="stat-value">0 XP</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">🔥</span>
+      <span id="streak-display" class="stat-value">0 day streak</span>
+    </div>
+    <div class="stat">
+      <span id="online-indicator" class="online-dot offline" title="Offline"></span>
+      <span id="online-label" class="stat-value">Offline</span>
+    </div>
+  </div>
+
+  <!-- ========== MAIN VIEWS ========== -->
+
+  <!-- MODULE LIST VIEW -->
+  <main id="view-modules" class="view active">
+    <div id="module-list" class="module-list"></div>
+    <div class="footer-actions">
+      <button id="btn-check-updates" class="btn btn-secondary">
+        🔄 Check for Updates
+      </button>
+      <button id="btn-open-dashboard" class="btn btn-primary">
+        📖 Open Full Dashboard
+      </button>
+    </div>
+  </main>
+
+  <!-- FLASHCARD VIEW -->
+  <main id="view-flashcard" class="view">
+    <div class="flashcard-header">
+      <button id="btn-back-to-modules" class="btn-back">← Back</button>
+      <span id="card-counter" class="card-counter">1 / 10</span>
+    </div>
+    <div class="progress-bar-container">
+      <div id="card-progress-bar" class="progress-bar"></div>
+    </div>
+    <div id="flashcard" class="flashcard" tabindex="0">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span id="card-japanese" class="card-japanese">あ</span>
+          <span id="card-romaji" class="card-romaji">a</span>
+          <button id="btn-speak" class="btn-speak" title="Pronounce">🔊</button>
+        </div>
+        <div class="flashcard-back">
+          <span id="card-english" class="card-english">a (as in father)</span>
+          <span id="card-type-badge" class="type-badge">hiragana</span>
+        </div>
+      </div>
+    </div>
+    <p class="flip-hint">Click card to flip</p>
+    <div class="card-nav">
+      <button id="btn-prev-card" class="btn btn-secondary">← Prev</button>
+      <button id="btn-next-card" class="btn btn-primary">Next →</button>
+    </div>
+    <button id="btn-start-quiz" class="btn btn-accent btn-full" style="display:none;">
+      🎯 Take Quiz
+    </button>
+  </main>
+
+  <!-- QUIZ VIEW -->
+  <main id="view-quiz" class="view">
+    <div class="flashcard-header">
+      <button id="btn-back-to-cards" class="btn-back">← Back to Cards</button>
+      <span id="quiz-counter" class="card-counter">1 / 5</span>
+    </div>
+    <div class="progress-bar-container">
+      <div id="quiz-progress-bar" class="progress-bar"></div>
+    </div>
+    <div class="quiz-question-container">
+      <p id="quiz-question" class="quiz-question"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+    </div>
+    <div id="quiz-feedback" class="quiz-feedback" style="display:none;"></div>
+    <button id="btn-next-question" class="btn btn-primary btn-full" style="display:none;">
+      Next Question →
+    </button>
+  </main>
+
+  <!-- QUIZ RESULTS VIEW -->
+  <main id="view-results" class="view">
+    <div class="results-container">
+      <span class="results-icon">🎉</span>
+      <h2 class="results-title">Quiz Complete!</h2>
+      <p id="results-score" class="results-score"></p>
+      <p id="results-xp" class="results-xp"></p>
+      <div class="results-actions">
+        <button id="btn-retry-quiz" class="btn btn-secondary">🔄 Retry Quiz</button>
+        <button id="btn-results-home" class="btn btn-primary">🏠 Back to Modules</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SETTINGS VIEW -->
+  <main id="view-settings" class="view">
+    <div class="flashcard-header">
+      <button id="btn-back-from-settings" class="btn-back">← Back</button>
+      <span class="card-counter">Settings</span>
+    </div>
+    <div class="settings-list">
+      <div class="setting-item">
+        <label>Theme</label>
+        <select id="setting-theme" class="setting-select">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <label>Show Romaji</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="setting-romaji" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label>Japanese Font Size</label>
+        <select id="setting-fontsize" class="setting-select">
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div class="setting-item setting-danger">
+        <label>Reset All Progress</label>
+        <button id="btn-reset-progress" class="btn btn-danger">Reset</button>
+      </div>
+    </div>
+    <div class="setting-item setting-info">
+      <small id="last-updated-info">Last lesson update: Never</small>
+    </div>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/tts.js"></script>
+  <script src="../utils/theme.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

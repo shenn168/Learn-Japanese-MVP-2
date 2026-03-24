@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本語 Learner — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">🇯🇵</span>
+      <h1 class="sidebar-title">日本語 Learner</h1>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-view="study">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">Study</span>
+      </button>
+      <button class="nav-item" data-view="quiz-hub">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Quiz Hub</span>
+      </button>
+      <button class="nav-item" data-view="progress">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-stat">
+        <span class="stat-emoji">⚡</span>
+        <span id="sidebar-xp">0 XP</span>
+      </div>
+      <div class="sidebar-stat">
+        <span class="stat-emoji">🔥</span>
+        <span id="sidebar-streak">0 day streak</span>
+      </div>
+      <div class="sidebar-stat">
+        <span id="sidebar-online-dot" class="online-dot offline"></span>
+        <span id="sidebar-online-label">Offline</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="main-wrapper">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button id="btn-sidebar-toggle" class="topbar-menu-btn" title="Toggle sidebar">☰</button>
+      <h2 id="topbar-title" class="topbar-title">Home</h2>
+      <div class="topbar-actions">
+        <button id="btn-dash-theme" class="topbar-icon-btn" title="Toggle theme">
+          <span id="dash-theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== HOME VIEW ===== -->
+    <main id="dash-view-home" class="dash-view active">
+      <div class="home-hero">
+        <div class="hero-greeting">
+          <h2 id="hero-greeting-text">Welcome back!</h2>
+          <p class="hero-subtitle">Continue your Japanese learning journey.</p>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="home-total-xp">0</span>
+            <span class="hero-stat-label">Total XP</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="home-streak">0</span>
+            <span class="hero-stat-label">Day Streak</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="home-completed">0</span>
+            <span class="hero-stat-label">Modules Done</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-number" id="home-total-cards">0</span>
+            <span class="hero-stat-label">Total Cards</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-section">
+        <h3 class="section-title">Continue Learning</h3>
+        <div id="home-module-list" class="home-module-grid"></div>
+      </section>
+
+      <section class="home-section">
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="quick-actions-grid">
+          <button class="quick-action-card" id="qa-random-card">
+            <span class="qa-icon">🎲</span>
+            <span class="qa-label">Random Card</span>
+          </button>
+          <button class="quick-action-card" id="qa-check-updates">
+            <span class="qa-icon">🔄</span>
+            <span class="qa-label">Check Updates</span>
+          </button>
+          <button class="quick-action-card" id="qa-all-quiz">
+            <span class="qa-icon">🧠</span>
+            <span class="qa-label">Mixed Quiz</span>
+          </button>
+          <button class="quick-action-card" id="qa-reset">
+            <span class="qa-icon">🗑️</span>
+            <span class="qa-label">Reset Progress</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== STUDY VIEW ===== -->
+    <main id="dash-view-study" class="dash-view">
+      <div id="study-module-select" class="study-module-select">
+        <h3 class="section-title">Select a Module to Study</h3>
+        <div id="study-module-grid" class="home-module-grid"></div>
+      </div>
+
+      <div id="study-session" class="study-session" style="display:none;">
+        <div class="study-header">
+          <button id="btn-back-study" class="btn-back-dash">← Back to Modules</button>
+          <span id="study-module-title" class="study-module-title"></span>
+          <span id="study-card-counter" class="card-counter-dash">1 / 10</span>
+        </div>
+
+        <div class="study-progress-bar-container">
+          <div id="study-progress-bar" class="study-progress-bar"></div>
+        </div>
+
+        <div class="study-card-area">
+          <div id="study-flashcard" class="study-flashcard" tabindex="0">
+            <div class="study-flashcard-inner">
+              <div class="study-flashcard-front">
+                <span id="study-japanese" class="study-japanese">あ</span>
+                <span id="study-romaji" class="study-romaji">a</span>
+                <button id="btn-study-speak" class="btn-speak-dash" title="Pronounce">🔊</button>
+              </div>
+              <div class="study-flashcard-back">
+                <span id="study-english" class="study-english">a (as in father)</span>
+                <span id="study-type-badge" class="type-badge-dash">hiragana</span>
+              </div>
+            </div>
+          </div>
+          <p class="flip-hint-dash">Click the card to flip · Use arrow keys to navigate</p>
+        </div>
+
+        <div class="study-nav-row">
+          <button id="btn-study-prev" class="btn-dash btn-secondary-dash">← Previous</button>
+          <button id="btn-study-next" class="btn-dash btn-primary-dash">Next →</button>
+        </div>
+        <button id="btn-study-to-quiz" class="btn-dash btn-accent-dash btn-full-dash" style="display:none;">
+          🎯 Take Module Quiz
+        </button>
+      </div>
+    </main>
+
+    <!-- ===== QUIZ HUB VIEW ===== -->
+    <main id="dash-view-quiz-hub" class="dash-view">
+      <!-- Quiz selection -->
+      <div id="quiz-hub-select" class="quiz-hub-select">
+        <h3 class="section-title">Choose a Quiz</h3>
+        <div id="quiz-hub-grid" class="home-module-grid"></div>
+        <div class="quiz-hub-mixed">
+          <button id="btn-mixed-quiz" class="btn-dash btn-accent-dash btn-full-dash">
+            🧠 Start Mixed Quiz (All Modules)
+          </button>
+        </div>
+      </div>
+
+      <!-- Active quiz -->
+      <div id="quiz-active" class="quiz-active" style="display:none;">
+        <div class="study-header">
+          <button id="btn-back-quiz-hub" class="btn-back-dash">← Back to Quiz Hub</button>
+          <span id="dash-quiz-title" class="study-module-title"></span>
+          <span id="dash-quiz-counter" class="card-counter-dash">1 / 5</span>
+        </div>
+
+        <div class="study-progress-bar-container">
+          <div id="dash-quiz-progress" class="study-progress-bar"></div>
+        </div>
+
+        <div class="quiz-card-area">
+          <p id="dash-quiz-question" class="dash-quiz-question"></p>
+          <div id="dash-quiz-options" class="dash-quiz-options"></div>
+          <div id="dash-quiz-feedback" class="dash-quiz-feedback" style="display:none;"></div>
+          <button id="btn-dash-next-q" class="btn-dash btn-primary-dash btn-full-dash" style="display:none;">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz results -->
+      <div id="quiz-results" class="quiz-results-dash" style="display:none;">
+        <div class="results-container-dash">
+          <span class="results-icon-dash">🎉</span>
+          <h2 class="results-title-dash">Quiz Complete!</h2>
+          <p id="dash-results-score" class="results-score-dash"></p>
+          <p id="dash-results-xp" class="results-xp-dash"></p>
+          <div class="results-breakdown" id="dash-results-breakdown"></div>
+          <div class="results-actions-dash">
+            <button id="btn-dash-retry" class="btn-dash btn-secondary-dash">🔄 Retry</button>
+            <button id="btn-dash-quiz-home" class="btn-dash btn-primary-dash">🏠 Quiz Hub</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== PROGRESS VIEW ===== -->
+    <main id="dash-view-progress" class="dash-view">
+      <h3 class="section-title">Your Learning Progress</h3>
+
+      <div class="progress-overview-grid">
+        <div class="progress-card-large">
+          <span class="progress-card-icon">⚡</span>
+          <div class="progress-card-data">
+            <span class="progress-card-number" id="prog-xp">0</span>
+            <span class="progress-card-label">Total XP Earned</span>
+          </div>
+        </div>
+        <div class="progress-card-large">
+          <span class="progress-card-icon">🔥</span>
+          <div class="progress-card-data">
+            <span class="progress-card-number" id="prog-streak">0</span>
+            <span class="progress-card-label">Current Streak (Days)</span>
+          </div>
+        </div>
+        <div class="progress-card-large">
+          <span class="progress-card-icon">✅</span>
+          <div class="progress-card-data">
+            <span class="progress-card-number" id="prog-completed">0 / 0</span>
+            <span class="progress-card-label">Modules Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:28px;">Module Breakdown</h3>
+      <div id="progress-module-list" class="progress-module-list"></div>
+    </main>
+
+    <!-- ===== SETTINGS VIEW ===== -->
+    <main id="dash-view-settings" class="dash-view">
+      <h3 class="section-title">Settings</h3>
+
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>Theme</h4>
+            <p>Choose light, dark, or system default.</p>
+          </div>
+          <select id="dash-setting-theme" class="setting-select-dash">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>Show Romaji</h4>
+            <p>Display pronunciation guides alongside Japanese characters.</p>
+          </div>
+          <label class="toggle-switch-dash">
+            <input type="checkbox" id="dash-setting-romaji" checked />
+            <span class="toggle-slider-dash"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>Japanese Font Size</h4>
+            <p>Adjust the display size of Japanese characters.</p>
+          </div>
+          <select id="dash-setting-fontsize" class="setting-select-dash">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>TTS Voice Status</h4>
+            <p id="tts-status-text">Checking...</p>
+          </div>
+          <button id="btn-test-tts" class="btn-dash btn-secondary-dash">🔊 Test</button>
+        </div>
+      </div>
+
+      <div class="settings-card settings-danger-card">
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>Reset All Progress</h4>
+            <p>This will delete all XP, streaks, and completion data. This cannot be undone.</p>
+          </div>
+          <button id="btn-dash-reset" class="btn-dash btn-danger-dash">Reset Everything</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-label">
+            <h4>Lesson Data</h4>
+            <p id="dash-last-updated">Last updated: Never</p>
+          </div>
+          <button id="btn-dash-check-updates" class="btn-dash btn-secondary-dash">🔄 Check Updates</button>
+        </div>
+      </div>
+
+      <div class="settings-about">
+        <p>日本語 Learner MVP v1.0.0</p>
+        <p>Built for Edge & Chrome · Manifest V3</p>
+      </div>
+    </main>
+
+    <!-- ===== RANDOM CARD MODAL ===== -->
+    <div id="random-card-modal" class="modal-overlay" style="display:none;">
+      <div class="modal-content">
+        <button id="btn-close-modal" class="modal-close">✕</button>
+        <h3 class="modal-title">🎲 Random Card</h3>
+        <div class="modal-card-body">
+          <span id="modal-japanese" class="modal-japanese">あ</span>
+          <span id="modal-romaji" class="modal-romaji">a</span>
+          <button id="btn-modal-speak" class="btn-speak-dash" title="Pronounce">🔊</button>
+          <div class="modal-divider"></div>
+          <span id="modal-english" class="modal-english">a (as in father)</span>
+          <span id="modal-type" class="type-badge-dash">hiragana</span>
+          <span id="modal-module" class="modal-module-label"></span>
+        </div>
+        <button id="btn-another-random" class="btn-dash btn-accent-dash btn-full-dash">🎲 Another Random Card</button>
+      </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="dash-toast" class="dash-toast"></div>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="../utils/storage.js"></script>
+  <script src="../utils/tts.js"></script>
+  <script src="../utils/theme.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
